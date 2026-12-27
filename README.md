@@ -1,7 +1,5 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="perfil/img/topo-celular-escuro.svg">
-    <source media="(max-width: 600px)" srcset="perfil/img/topo-celular-claro.svg">
     <source media="(prefers-color-scheme: dark)" srcset="perfil/img/topo-escuro.svg">
     <img src="perfil/img/topo-claro.svg" width="100%" alt="Ruan Lopes. Backend com Java e Spring Boot, Recife-PE. Eu conheço a regra antes dela virar código.">
   </picture>
@@ -47,7 +45,7 @@ Desenvolvo **backend com Java e Spring Boot** em projetos pessoais e curso Anál
 
 ## Tecnologias
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java,spring,hibernate,postgres,docker,maven,python,githubactions,git,idea&theme=dark"><img src="https://skillicons.dev/icons?i=java,spring,hibernate,postgres,docker,maven,python,githubactions,git,idea&theme=light" height="44" alt="Java, Spring, Hibernate, PostgreSQL, Docker, Maven, Python, GitHub Actions, Git e IntelliJ IDEA"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cspring%2Chibernate%2Cpostgres%2Cdocker%2Cmaven%2Cpython%2Cgithubactions%2Cgit%2Cidea&theme=dark"><img src="https://skillicons.dev/icons?i=java,spring,hibernate,postgres,docker,maven,python,githubactions,git,idea&theme=light" height="44" alt="Java, Spring, Hibernate, PostgreSQL, Docker, Maven, Python, GitHub Actions, Git e IntelliJ IDEA"></picture>
 
 - **Nos projetos pessoais:** Java, Spring Boot, Spring Data JPA, Hibernate, Flyway, JUnit 5, Mockito, Docker Compose e Maven
 - **No trabalho:** Python, SQL, PostgreSQL, GitHub Actions, Power BI e DAX

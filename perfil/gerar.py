@@ -85,6 +85,9 @@ def mono(conteudo, tam, ls=0):
     return len(conteudo) * (tam * 0.6 + ls)
 
 
+# Nas animações que escondem algo, o atraso negativo faz o primeiro quadro já sair completo,
+# para nada sumir onde a animação não roda.
+
 def salvar(nome, tema, conteudo):
     IMG.mkdir(exist_ok=True)
     (IMG / f"{nome}-{tema}.svg").write_text(conteudo, encoding="utf-8", newline="\n")
@@ -118,7 +121,7 @@ def fita(c, y, altura, tam):
         if alerta:
             w = mono(alerta, tam) + 18
             partes.append(
-                f'<rect x="{x:g}" y="{y + altura / 2 - tam:g}" width="{w:g}" height="{tam * 2:g}" '
+                f'<rect x="{x:g}" y="{y + altura / 2 - tam * .9:g}" width="{w:g}" height="{tam * 1.8:g}" '
                 f'fill="{c["flag"]}" fill-opacity=".12" stroke="{c["flag"]}" stroke-opacity=".45"/>'
             )
             partes.append(txt(x + 9, base, alerta, c["flag"], tam))
@@ -128,40 +131,44 @@ def fita(c, y, altura, tam):
     return "".join(partes), x
 
 
-def cabecalho(c, celular):
-    larg, alt = (480, 330) if celular else (880, 290)
-    alt_fita = 54
+def cabecalho(c):
+    """Um arquivo só, com dois desenhos. O GitHub ignora max-width no <picture> quando há
+    regra de tema, então quem escolhe o desenho é a largura da imagem, dentro do SVG."""
+    larg, alt, alt_fita = 880, 290, 54
     y_fita = alt - alt_fita
-    tam_fita = 15 if celular else 14
-    conteudo, passo = fita(c, y_fita, alt_fita, tam_fita)
-    m = 30 if celular else 44
+    m = 44
 
-    if celular:
-        lugar = "Java e Spring Boot · Recife-PE"
-        texto = (
-            txt(m + 20, 56, lugar, c["ink2"], 17)
-            + txt(m - 3, 138, "Ruan Lopes", c["ink"], 68, "x", ls=-3.4)
-            + txt(m, 192, "Eu conheço a regra", c["ink"], 24, ls=-0.4)
-            + f'<text x="{m}" y="226" font-size="24" letter-spacing="-.4" fill="{c["ink"]}">'
-              f'<tspan fill="{c["accent"]}" class="x">antes</tspan> dela virar código.</text>'
-        )
-        marca = ""
-    else:
-        lugar = "Backend com Java e Spring Boot · Recife-PE"
-        texto = (
-            txt(m + 20, 62, lugar, c["ink2"], 16)
-            + txt(m - 4, 146, "Ruan Lopes", c["ink"], 80, "x", ls=-4)
-            + f'<text x="{m}" y="196" font-size="23" letter-spacing="-.4" fill="{c["ink"]}">Eu conheço a regra '
-              f'<tspan fill="{c["accent"]}" class="x">antes</tspan> dela virar código.</text>'
-        )
-        # Linhas de registro com uma divergência, como no ícone do portfólio.
-        linhas = [(150, "accent"), (104, "rule"), (128, "rule"), (76, "flag"), (140, "rule"), (92, "accent")]
-        marca = "".join(
-            f'<rect class="l l{i}" x="686" y="{56 + i * 24}" width="{w}" height="10" rx="2" fill="{c[cor]}"/>'
-            for i, (w, cor) in enumerate(linhas)
+    # Linhas de registro com uma divergência, como no ícone do portfólio.
+    linhas = [(150, "accent"), (104, "rule"), (128, "rule"), (76, "flag"), (140, "rule"), (92, "accent")]
+    marca = "".join(
+        f'<rect x="686" y="{56 + i * 24}" width="{w}" height="10" rx="2" fill="{c[cor]}"/>'
+        for i, (w, cor) in enumerate(linhas)
+    )
+
+    def frase(y, tam):
+        return (
+            f'<text x="{m}" y="{y}" font-size="{tam}" letter-spacing="-.4" fill="{c["ink"]}">Eu conheço a regra '
+            f'<tspan fill="{c["accent"]}" class="x">antes</tspan> dela virar código.</text>'
         )
 
-    ponto = f'<circle class="p" cx="{m + 5}" cy="{51 if celular else 57}" r="5" fill="{c["accent"]}"/>'
+    def rolo(classe, tam):
+        conteudo, passo = fita(c, y_fita, alt_fita, tam)
+        return f'<g class="{classe}">{conteudo}<g transform="translate({passo:g})">{conteudo}</g></g>', passo
+
+    fita_g, passo_g = rolo("fg", 14)
+    fita_p, passo_p = rolo("fp", 26)
+    grande = (
+        f'<circle class="p" cx="{m + 5}" cy="57" r="5" fill="{c["accent"]}"/>'
+        + txt(m + 20, 62, "Backend com Java e Spring Boot · Recife-PE", c["ink2"], 16)
+        + txt(m - 4, 146, "Ruan Lopes", c["ink"], 80, "x", ls=-4)
+        + frase(196, 23) + marca
+    )
+    pequeno = (
+        f'<circle class="p" cx="{m + 9}" cy="43" r="9" fill="{c["accent"]}"/>'
+        + txt(m + 36, 54, "Backend com Java e Spring Boot", c["ink2"], 33)
+        + txt(m - 5, 151, "Ruan Lopes", c["ink"], 108, "x", ls=-5.4)
+        + frase(207, 32)
+    )
     corpo = (
         f'<defs><clipPath id="q"><rect width="{larg}" height="{alt}" rx="8"/></clipPath>'
         f'<linearGradient id="g"><stop offset="0" stop-color="{c["paper2"]}"/>'
@@ -169,19 +176,17 @@ def cabecalho(c, celular):
         f'<stop offset=".93" stop-color="{c["paper2"]}" stop-opacity="0"/>'
         f'<stop offset="1" stop-color="{c["paper2"]}"/></linearGradient></defs>'
         f'<g clip-path="url(#q)"><rect width="{larg}" height="{alt}" fill="{c["paper"]}"/>'
-        f"{ponto}{texto}{marca}"
         f'<rect y="{y_fita}" width="{larg}" height="{alt_fita}" fill="{c["paper2"]}"/>'
-        f'<g class="f">{conteudo}<g transform="translate({passo:g})">{conteudo}</g></g>'
+        f'<g class="grande">{grande}{fita_g}</g><g class="pequeno">{pequeno}{fita_p}</g>'
         f'<rect y="{y_fita}" width="{larg}" height="{alt_fita}" fill="url(#g)"/>'
         f'<path d="M0 {y_fita}h{larg}" stroke="{c["rule"]}"/></g>'
         f'<rect x=".5" y=".5" width="{larg - 1}" height="{alt - 1}" rx="7.5" fill="none" stroke="{c["rule"]}"/>'
     )
     css = (
-        f".f{{animation:f 46s linear infinite}}@keyframes f{{to{{transform:translateX(-{passo:g}px)}}}}"
+        ".pequeno{display:none}@media (max-width:560px){.grande{display:none}.pequeno{display:inline}}"
+        f".fg{{animation:fg 46s linear infinite}}@keyframes fg{{to{{transform:translateX(-{passo_g:g}px)}}}}"
+        f".fp{{animation:fp 60s linear infinite}}@keyframes fp{{to{{transform:translateX(-{passo_p:g}px)}}}}"
         ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}"
-        ".l{transform-origin:686px 0;animation:l .8s cubic-bezier(.2,.8,.2,1) both}"
-        + "".join(f".l{i}{{animation-delay:{i * .09:.2f}s}}" for i in range(1, 6))
-        + "@keyframes l{from{transform:scaleX(0)}to{transform:none}}"
     )
     titulo = (
         "Ruan Lopes. Backend com Java e Spring Boot, Recife-PE. "
@@ -286,7 +291,7 @@ def card_stockflow(c, fases):
         "API REST · ESTOQUE", "em desenvolvimento" if feitas < total else "concluído", "StockFlow",
         ["O estoque é um livro-razão: o saldo só muda por", "movimentação, e erro se corrige com estorno."],
         p, ["Java 25", "Spring Boot 4", "PostgreSQL", "Flyway", "JUnit 5", "Mockito", "Docker"],
-        ".e{animation:e 9s ease-in-out infinite}@keyframes e{0%,8%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}",
+        ".e{animation:e 9s ease-in-out -2s infinite}@keyframes e{0%,8%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}",
     )
 
 
@@ -331,9 +336,9 @@ def card_auditoria(c):
         "PIPELINE · FRETE", "em produção", "Auditoria de Frete",
         ["Cruza CT-e, NF-e e cadastro de fornecedores para", "achar frete CIF cobrado de quem não devia pagar."],
         p, ["Python", "PostgreSQL", "SQL", "API REST", "GitHub Actions"],
-        f".v{{animation:v 7s cubic-bezier(.5,0,.5,1) infinite}}@keyframes v{{0%,6%{{transform:none;opacity:0}}12%{{opacity:1}}"
+        f".v{{animation:v 7s cubic-bezier(.5,0,.5,1) -4s infinite}}@keyframes v{{0%,6%{{transform:none;opacity:0}}12%{{opacity:1}}"
         f"60%{{transform:translateY({linha * 4 - 2}px);opacity:1}}68%,100%{{transform:translateY({linha * 4 - 2}px);opacity:0}}}}"
-        ".a{animation:a 7s linear infinite}@keyframes a{0%,38%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}"
+        ".a{animation:a 7s linear -4s infinite}@keyframes a{0%,38%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}"
         ".d{animation:d 3.4s linear infinite}@keyframes d{from{stroke-dashoffset:90.4}to{stroke-dashoffset:0}}",
     )
 
@@ -438,8 +443,7 @@ def main():
 
     fases = json.loads(FASES.read_text(encoding="utf-8"))
     for tema, c in TEMAS.items():
-        salvar("topo", tema, cabecalho(c, celular=False))
-        salvar("topo-celular", tema, cabecalho(c, celular=True))
+        salvar("topo", tema, cabecalho(c))
         salvar("stockflow", tema, card_stockflow(c, fases))
         salvar("auditoria", tema, card_auditoria(c))
         salvar("botao-portfolio", tema, botao(c, "Portfólio", True))
