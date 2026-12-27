@@ -1,0 +1,33 @@
+name: Atualizar perfil
+
+on:
+  schedule:
+    - cron: "40 9 * * *" # 6h40 em Recife
+  push:
+    branches: [main]
+    paths: ["perfil/gerar.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: perfil
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gerar artes e últimos commits
+        run: python3 perfil/gerar.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publicar se algo mudou
+        run: |
+          git add README.md perfil
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: atualiza artes e últimos commits"
+          git push
