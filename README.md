@@ -62,11 +62,11 @@ Commit publicado é como movimentação no StockFlow: não se apaga, se estorna 
 <!-- commits:inicio -->
 | Nº | Data | Repositório | Commit |
 |---:|---|---|---|
+| 137 | 31/12 | [portfolio](https://github.com/RuanLopes427/portfolio) | [Troca a frase de abertura do portfólio](https://github.com/RuanLopes427/portfolio/commit/850868441ad00a0c96eab72480a9c7858a9e6f46) |
 | 136 | 26/12 | [portfolio](https://github.com/RuanLopes427/portfolio) | [Atualiza projetos e textos do portfólio](https://github.com/RuanLopes427/portfolio/commit/92ff9ea9ee0bd8ab089370a93f5e876067147adf) |
 | 134 | 25/12 | [stockflow-springboot](https://github.com/RuanLopes427/stockflow-springboot) | [docs: documenta movimentações de estoque no README](https://github.com/RuanLopes427/stockflow-springboot/commit/16fec516ccdca66b07f646bd0235a55a95aacfd2) |
 | 133 | 25/12 | [stockflow-springboot](https://github.com/RuanLopes427/stockflow-springboot) | [feat: trata conflitos de concorrência com resposta 409](https://github.com/RuanLopes427/stockflow-springboot/commit/9e91eb4bc3483fdbc2535ee3624faae785db561a) |
 | 132 | 25/12 | [stockflow-springboot](https://github.com/RuanLopes427/stockflow-springboot) | [feat: adiciona endpoint de estorno de movimentação](https://github.com/RuanLopes427/stockflow-springboot/commit/4a094557766d18eaf9d00b0d4e68777fb5369211) |
-| 131 | 25/12 | [stockflow-springboot](https://github.com/RuanLopes427/stockflow-springboot) | [test: corrige saldo esperado no teste de estorno](https://github.com/RuanLopes427/stockflow-springboot/commit/098de7fed62926030c9c447e4f9d83ba8bac3f97) |
 <!-- commits:fim -->
 
 ## Contato
