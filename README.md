@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="perfil/img/topo-escuro.svg">
-    <img src="perfil/img/topo-claro.svg" width="100%" alt="Ruan Lopes. Backend com Java e Spring Boot, Recife-PE. Eu conheço a regra antes dela virar código.">
+    <img src="perfil/img/topo-claro.svg" width="100%" alt="Ruan Lopes. Backend com Java e Spring Boot, Recife-PE. Da regra de negócio ao código.">
   </picture>
 </p>
 

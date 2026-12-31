@@ -147,8 +147,8 @@ def cabecalho(c):
 
     def frase(y, tam):
         return (
-            f'<text x="{m}" y="{y}" font-size="{tam}" letter-spacing="-.4" fill="{c["ink"]}">Eu conheço a regra '
-            f'<tspan fill="{c["accent"]}" class="x">antes</tspan> dela virar código.</text>'
+            f'<text x="{m}" y="{y}" font-size="{tam}" letter-spacing="-.4" fill="{c["ink"]}">Da '
+            f'<tspan fill="{c["accent"]}" class="x">regra de negócio</tspan> ao código.</text>'
         )
 
     def rolo(classe, tam):
@@ -190,7 +190,7 @@ def cabecalho(c):
     )
     titulo = (
         "Ruan Lopes. Backend com Java e Spring Boot, Recife-PE. "
-        "Eu conheço a regra antes dela virar código."
+        "Da regra de negócio ao código."
     )
     return svg(larg, alt, titulo, corpo, css)
 
